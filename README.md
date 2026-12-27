@@ -1,6 +1,6 @@
 # Ganjifa
 
-A three-player JavaFX card game with a vintage wizard and witch theme.
+Three player JavaFX card game that is wizard themed. 
 
 Created by Mehak Jay.
 
@@ -8,7 +8,7 @@ Created by Mehak Jay.
 
 ## About the game
 
-The player chooses to play as Mehak or Jaggu. The unchosen character becomes the rival bot, and Anonymous is always the third player bot.
+The player chooses to play as Mehak or Jaggu. The unchosen character becomes one rival bot, and Anonymous is always the second bot.
 
 The deck has 96 round cards across eight suits:
 
