@@ -2,7 +2,7 @@
 
 A three-player JavaFX card game with a vintage wizard and witch theme.
 
-Created by Mehak Jay and Moon. The dog is Moon, the mascot.
+Created by Mehak Jay.
 
 ![Ganjifa screen flow](src/main/resources/design/screen-flow.webp)
 

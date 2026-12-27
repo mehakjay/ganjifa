@@ -35,7 +35,7 @@ public class GanjifaApp extends Application {
     @Override
     public void start(Stage stage) {
         this.stage = stage;
-        stage.setTitle("Ganjifa by Mehak Jay and Moon");
+        stage.setTitle("Ganjifa by Mehak Jay");
         showCharacterSelect();
         stage.show();
     }
