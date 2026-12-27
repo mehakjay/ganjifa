@@ -8,7 +8,7 @@ Created by Mehak Jay and Moon. The dog is Moon, the mascot.
 
 ## About the game
 
-The player chooses to play as Mehak or Jaggu. The unchosen character becomes the rival bot, and Anonymous is always the third-player bot.
+The player chooses to play as Mehak or Jaggu. The unchosen character becomes the rival bot, and Anonymous is always the third player bot.
 
 The deck has 96 round cards across eight suits:
 
