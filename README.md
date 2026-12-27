@@ -2,7 +2,7 @@
 
 This is my three player JavaFX card game. I made it wizard themed, with me and my dog Jaggu as the main characters and Anonymous as the third player.
 
-Created by Mehak Jay.
+Created by Mehak Jay. I used AI help for the UI design and character art, but the game rules, logic, and project structure are mine.
 
 ![Character select screen](docs/screenshots/character-select.png)
 
@@ -91,8 +91,22 @@ Suit.java
 
 `Suit.java` has the 8 suits, their symbols, colors, and whether the suit is reversed.
 
-## What I learned
+## About this version
 
-The hardest part for me was keeping the reversed suits and the hukm rule correct at the same time. I also had to separate the game logic from the JavaFX screens so the code would not become one huge file.
+Before building this, I spent about three weeks reading about Ganjifa, playing through the rules, and testing how the different suits and court cards change the game. I kept notes on what made each trick interesting, especially the reversed suits and the hukm rule, because those are the parts that make the game feel different from a normal card game.
 
-This is the first simple version of the game. Later I want to add better card art, animations, sound, and smarter bots.
+This repo is the original simple version of the game, but with my own wizard theme and characters. I wanted to get the base game working first before adding my own rules on top of it. That way I can test the deck, dealing, legal moves, bots, and scoring properly.
+
+## My variation in development
+
+I am still developing my own variation, which I am calling **Court of Roses** for now. It keeps the same 96 card deck and three player setup, but it changes how players plan each round.
+
+The variation I am working on adds:
+
+- A prediction at the start of the game. Each player predicts how many tricks they think they will win, and exact predictions get bonus points.
+- Point values for court cards, so Mir and Wazir cards are worth more than number cards. This makes players think more about when to spend a strong card instead of only counting tricks.
+- One character ability for each player. Mehak can protect one trick from being stolen by a court card, Jaggu can fetch back one card he already lost, and Anonymous can reverse one suit for the rest of the round.
+- A changing court suit. After every 8 tricks, one suit changes direction, so a normal suit can become reversed and a reversed suit can become normal. Players have to keep track of the board instead of memorizing one fixed order.
+- A stronger hukm decision. When the hukm is forced out, the player who played it chooses who leads the next trick if they win. This gives the forced card a small advantage instead of making it only a punishment.
+
+I am testing these rules slowly because I do not want the variation to become confusing. The goal is to keep the original game recognizable, but make my version more strategic and more personal to the characters.
