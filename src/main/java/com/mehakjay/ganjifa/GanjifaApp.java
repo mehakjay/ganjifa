@@ -40,6 +40,7 @@ public class GanjifaApp extends Application {
         stage.show();
     }
 
+    // first screen where the player picks Mehak or Jaggu
     private void showCharacterSelect() {
         Label title = titleLabel("GANJIFA", 52);
         Label subtitle = textLabel("Choose your character", 22);
@@ -193,6 +194,7 @@ public class GanjifaApp extends Application {
         return panel;
     }
 
+    // redraws the score, played cards, and the player hand
     private void render(String message, boolean showLastTrick) {
         status.setText(message);
         score.setText("Cards won:  " + names[0] + " " + game.wonCards(0)
@@ -260,6 +262,7 @@ public class GanjifaApp extends Application {
         pause.play();
     }
 
+    // bots play one by one so the game does not move too fast
     private void botTurns() {
         while (game.turn() != 0 && !game.finished()) {
             int bot = game.turn();
@@ -316,9 +319,9 @@ public class GanjifaApp extends Application {
         Label title = titleLabel("GAME OVER", 46);
         Label winner = textLabel(winnerText + " wins", 32);
         Label scores = textLabel(
-                symbols[0] + "  " + names[0] + "  —  " + game.wonCards(0) + "\n"
-                        + symbols[1] + "  " + names[1] + "  —  " + game.wonCards(1) + "\n"
-                        + symbols[2] + "  " + names[2] + "  —  " + game.wonCards(2),
+                symbols[0] + "  " + names[0] + " - " + game.wonCards(0) + "\n"
+                        + symbols[1] + "  " + names[1] + " - " + game.wonCards(1) + "\n"
+                        + symbols[2] + "  " + names[2] + " - " + game.wonCards(2),
                 22
         );
         scores.setAlignment(Pos.CENTER);

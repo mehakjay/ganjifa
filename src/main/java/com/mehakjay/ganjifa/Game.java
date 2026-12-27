@@ -27,6 +27,7 @@ public class Game {
     }
 
     public void newRound() {
+        // make the full 96 card deck first
         List<Card> deck = new ArrayList<>();
 
         for (Suit suit : Suit.values()) {
@@ -96,6 +97,7 @@ public class Game {
         return hands.get(0).isEmpty() && hands.get(1).isEmpty() && hands.get(2).isEmpty();
     }
 
+    // hukm is the strongest card in this suit that has not been played yet
     public Card hukm(Suit suit) {
         Card best = null;
 
@@ -110,6 +112,7 @@ public class Game {
     }
 
     public boolean isLegal(int player, Card card) {
+        // only the player whose turn it is can play
         if (player != turn || !hands.get(player).contains(card)) {
             return false;
         }
@@ -170,6 +173,7 @@ public class Game {
         return trickPlayers.get(bestIndex);
     }
 
+    // simple bot logic for now, it tries to win without wasting a strong card
     public Card botChoice(int player) {
         List<Card> legalCards = new ArrayList<>();
 
