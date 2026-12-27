@@ -95,35 +95,25 @@ Suit.java
 
 `Suit.java` has the 8 suits, their symbols, colors, and whether the suit is reversed.
 
-## Architecture
-
-I kept the JavaFX screens separate from the main game logic as much as I could. The app handles what the player sees and clicks, and `Game.java` checks the rules.
-
-```mermaid
-flowchart TD
-    A[GanjifaApp<br/>JavaFX screens and card clicks] --> B[Game<br/>deck, dealing, turns, score]
-    B --> C[Card<br/>suit, rank, strength]
-    B --> D[Legal moves and hukm check]
-    B --> E[Bot logic]
-    B --> F[Trick winner and score]
-    C --> G[Suit]
-    C --> H[Rank]
-```
-
 ## Game workflow
 
+this is basically how one game goes in my head:
+
 ```mermaid
 flowchart TD
-    A[Choose character] --> B[Deal 32 cards each]
-    B --> C[Leader plays a card]
-    C --> D[Led suit is set]
-    D --> E[Hukm check]
-    E --> F[Other players play]
-    F --> G[Strongest led suit card wins the trick]
-    G --> H[Winner leads the next trick]
-    H --> I{32 tricks done?}
-    I -->|No| C
-    I -->|Yes| J[Game over and final score]
+    start([pick Mehak or Jaggu]) --> bots[whoever u didnt pick = bot<br/>Anonymous is always bot 2]
+    bots --> deal[shuffle 96 cards<br/>deal 32 to everybody]
+    deal --> lead[leader plays first card]
+    lead --> suit[that suit = led suit now]
+    suit --> check{does anyone have hukm?}
+    check -->|yes| forced[they HAVE to play it<br/>illegal cards get greyed out]
+    check -->|no| normal[play a legal card]
+    forced --> trick[all 3 cards are in the middle]
+    normal --> trick
+    trick --> winner[only led suit can win!!<br/>strongest one takes all 3]
+    winner --> again{winner leads next<br/>32 tricks done?}
+    again -->|not yet| lead
+    again -->|done| score[most cards wins<br/>play again or change character]
 ```
 
 I am adding tests bit by bit for dealing, reversed suits, Mir and Wazir, legal moves, and the hukm rule.
