@@ -95,6 +95,39 @@ Suit.java
 
 `Suit.java` has the 8 suits, their symbols, colors, and whether the suit is reversed.
 
+## Architecture
+
+I kept the JavaFX screens separate from the main game logic as much as I could. The app handles what the player sees and clicks, and `Game.java` checks the rules.
+
+```mermaid
+flowchart TD
+    A[GanjifaApp<br/>JavaFX screens and card clicks] --> B[Game<br/>deck, dealing, turns, score]
+    B --> C[Card<br/>suit, rank, strength]
+    B --> D[Legal moves and hukm check]
+    B --> E[Bot logic]
+    B --> F[Trick winner and score]
+    C --> G[Suit]
+    C --> H[Rank]
+```
+
+## Game workflow
+
+```mermaid
+flowchart TD
+    A[Choose character] --> B[Deal 32 cards each]
+    B --> C[Leader plays a card]
+    C --> D[Led suit is set]
+    D --> E[Hukm check]
+    E --> F[Other players play]
+    F --> G[Strongest led suit card wins the trick]
+    G --> H[Winner leads the next trick]
+    H --> I{32 tricks done?}
+    I -->|No| C
+    I -->|Yes| J[Game over and final score]
+```
+
+I am adding tests bit by bit for dealing, reversed suits, Mir and Wazir, legal moves, and the hukm rule.
+
 ## About this version
 
 Before building this, I spent about three weeks reading about Ganjifa, playing through the rules, and testing how the different suits and court cards change the game. I kept notes on what made each trick interesting, especially the reversed suits and the hukm rule, because those are the parts that make the game feel different from a normal card game.
