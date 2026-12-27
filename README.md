@@ -46,6 +46,10 @@ There is also the hukm rule. If you have the strongest unplayed card in the led 
 - Game
 - Game over
 
+![How to play screen](docs/screenshots/how-to-play.png)
+
+![Game over screen](docs/screenshots/game-over.png)
+
 ## Built with
 
 - Java 21
