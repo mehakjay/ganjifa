@@ -2,7 +2,7 @@
 
 This is my three player JavaFX card game. I made it wizard themed, with me and my dog Jaggu as the main characters and Anonymous as the third player.
 
-Created by Mehak Jay. I used AI help for the UI design and character art, but the game rules, logic, and project structure are mine.
+Created by Mehak Jay. I used AI help for the character art and some UI components, but the game rules, logic, and project structure are mine.
 
 ![Character select screen](docs/screenshots/character-select.png)
 
