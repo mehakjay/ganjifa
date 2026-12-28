@@ -126,7 +126,7 @@ This repo is the original simple version of the game, but with my own wizard the
 
 ## My variation in development
 
-I am still developing my own variation, which I am calling **Court of Roses** for now. It keeps the same 96 card deck and three player setup, but it changes how players plan each round.
+I am still developing my own variation, which I am calling **Mehak's Court** for now. It keeps the same 96 card deck and three player setup, but it changes how players plan each round.
 
 The variation I am working on adds:
 
