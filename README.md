@@ -1,6 +1,6 @@
 # Ganjifa
 
-This is my three player JavaFX card game. I made it wizard themed, with me and my dog Jaggu as the main characters and Anonymous as the third player.
+This is my three player JavaFX card game. I made it wizard themed, with me and my dog Jaggu as the main characters and Anonymous as the third player. You play as Mehak or Jaggu, whoever you do not pick becomes a bot, and Anonymous is always the other bot.
 
 Created by Mehak Jay. I used AI help for the character art and some UI components, but the game rules, logic, and project structure are mine.
 
@@ -10,23 +10,12 @@ Created by Mehak Jay. I used AI help for the character art and some UI component
 
 ## About my game
 
-You can play as Mehak or Jaggu. Whoever you do not pick becomes a bot, and Anonymous is always the other bot.
-
 There are 96 cards and 8 suits. Each player gets 32 cards.
 
-Normal suits:
-- Rose
-- Paw
-- Star
-- Moon
+Normal suits: Rose, Paw, Star, Moon.
+Reversed suits: Crown, Sword, Key, Potion.
 
-Reversed suits:
-- Crown
-- Sword
-- Key
-- Potion
-
-Every suit has Mir, Wazir, and numbers 1 to 10. Mir is the strongest card in the suit and Wazir is second. In the normal suits 10 is the strongest number, but in the reversed suits 1 is strongest. That part took me a little while to keep straight while I was testing it.
+Every suit has Mir, Wazir, and numbers 1 to 10. Mir is strongest and Wazir is second. In normal suits 10 is the strongest number, in reversed suits 1 is strongest. That part took me a little while to keep straight while I was testing it.
 
 ## How to play
 
@@ -37,14 +26,7 @@ Every suit has Mir, Wazir, and numbers 1 to 10. Mir is the strongest card in the
 5. Whoever wins the trick leads the next one.
 6. After 32 tricks, the player with the most cards wins.
 
-There is also the hukm rule. If you have the strongest unplayed card in the led suit, you have to play that card. The game greys out the cards you cannot play so it is easier to see your legal moves.
-
-## Screens
-
-- Character select
-- How to play
-- Game
-- Game over
+There is also the hukm rule. If you have the strongest unplayed card in the led suit, you have to play it. The game greys out cards you cannot play.
 
 ![How to play screen](docs/screenshots/how-to-play.png)
 
@@ -52,48 +34,28 @@ There is also the hukm rule. If you have the strongest unplayed card in the led 
 
 ## Built with
 
-- Java 21
-- JavaFX 21
-- Maven
+Java 21, JavaFX 21, Maven
 
 ## How to run it
 
-1. Clone or download this repo.
-2. Open the project folder in IntelliJ IDEA.
-3. Trust the project if IntelliJ asks.
-4. Make sure the project SDK is Java 21.
-5. Let Maven finish loading.
-6. Open the Maven panel and go to **ganjifa > Plugins > javafx**.
-7. Double click **javafx:run**.
-
-You can also run this in the terminal from the project folder:
+Open the project in IntelliJ IDEA, make sure the SDK is Java 21, let Maven load, then go to **ganjifa > Plugins > javafx** and double click **javafx:run**. Or in the terminal:
 
 ```bash
 mvn javafx:run
 ```
 
-On my Windows laptop I had to use an x64 JDK 21 for JavaFX to open properly. If the window does not open, check the SDK first before changing the code.
+On my Windows laptop I had to use an x64 JDK 21 for JavaFX to open properly. If the window does not open, check the SDK first.
 
 ## Code structure
 
 ```text
 src/main/java/com/mehakjay/ganjifa/
-Card.java
-Game.java
-GanjifaApp.java
-Rank.java
-Suit.java
+Card.java       one card and how strong it is
+Game.java       deck, dealing, legal moves, hukm, trick winner, bot moves
+GanjifaApp.java the JavaFX screens and buttons
+Rank.java       Mir, Wazir, and the number ranks
+Suit.java       the 8 suits, symbols, colors, reversed or not
 ```
-
-`Card.java` is for one card and how strong it is.
-
-`Game.java` has most of the game logic. It makes and shuffles the deck, deals the cards, checks legal moves, checks the hukm rule, finds the trick winner, and picks the bot moves.
-
-`GanjifaApp.java` is the JavaFX part. It makes the screens and handles the buttons.
-
-`Rank.java` has Mir, Wazir, and the number ranks.
-
-`Suit.java` has the 8 suits, their symbols, colors, and whether the suit is reversed.
 
 ## Game workflow
 
@@ -120,20 +82,16 @@ I am adding tests bit by bit for dealing, reversed suits, Mir and Wazir, legal m
 
 ## About this version
 
-Before building this, I spent about three weeks reading about Ganjifa, playing through the rules, and testing how the different suits and court cards change the game. I kept notes on what made each trick interesting, especially the reversed suits and the hukm rule, because those are the parts that make the game feel different from a normal card game.
-
-This repo is the original simple version of the game, but with my own wizard theme and characters. I wanted to get the base game working first before adding my own rules on top of it. That way I can test the deck, dealing, legal moves, bots, and scoring properly.
+Before building this, I spent about three weeks reading about Ganjifa and testing how the suits and court cards change the game. This is the original simple version with my own wizard theme. I wanted the base game working first before adding my own rules on top.
 
 ## My variation in development
 
-I am still developing my own variation, which I am calling **Mehak's Court** for now. It keeps the same 96 card deck and three player setup, but it changes how players plan each round.
+I am developing my own variation, **Mehak's Court**. Same 96 card deck and three players, but it changes how you plan each round:
 
-The variation I am working on adds:
+- Predict how many tricks you will win. Exact predictions get bonus points.
+- Mir and Wazir cards are worth extra points.
+- One ability per character. Mehak protects a trick, Jaggu fetches back a lost card, Anonymous reverses a suit.
+- Every 8 tricks, one suit changes direction.
+- When hukm is forced out and wins, that player chooses who leads next.
 
-- A prediction at the start of the game. Each player predicts how many tricks they think they will win, and exact predictions get bonus points.
-- Point values for court cards, so Mir and Wazir cards are worth more than number cards. This makes players think more about when to spend a strong card instead of only counting tricks.
-- One character ability for each player. Mehak can protect one trick from being stolen by a court card, Jaggu can fetch back one card he already lost, and Anonymous can reverse one suit for the rest of the round.
-- A changing court suit. After every 8 tricks, one suit changes direction, so a normal suit can become reversed and a reversed suit can become normal. Players have to keep track of the board instead of memorizing one fixed order.
-- A stronger hukm decision. When the hukm is forced out, the player who played it chooses who leads the next trick if they win. This gives the forced card a small advantage instead of making it only a punishment.
-
-I am testing these rules slowly because I do not want the variation to become confusing. The goal is to keep the original game recognizable, but make my version more strategic and more personal to the characters.
+I am testing these slowly so the variation stays recognizable but more strategic.
