@@ -58,7 +58,7 @@ public class GanjifaApp extends Application {
         VBox root = new VBox(22, title, subtitle, choices, howToPlay);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
-        root.setStyle("-fx-background-color: #f6ecd7;");
+        root.setStyle("-fx-background-color: #faf6ec;");
 
         stage.setScene(new Scene(root, 1100, 760));
     }
@@ -71,8 +71,9 @@ public class GanjifaApp extends Application {
         VBox card = new VBox(14, picture(imagePath, 230), nameLabel, playButton);
         card.setAlignment(Pos.CENTER);
         card.setPadding(new Insets(20));
-        card.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 18; "
-                + "-fx-border-color: #201a17; -fx-border-radius: 18;");
+        card.setStyle("-fx-background-color: white; -fx-background-radius: 12; "
+                + "-fx-border-color: " + playerColor(name) + "; -fx-border-width: 2; "
+                + "-fx-border-radius: 12;");
         return card;
     }
 
@@ -83,8 +84,8 @@ public class GanjifaApp extends Application {
         VBox card = new VBox(14, picture("/cards/anonymous.png", 230), nameLabel, botLabel);
         card.setAlignment(Pos.CENTER);
         card.setPadding(new Insets(20));
-        card.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 18; "
-                + "-fx-border-color: #201a17; -fx-border-radius: 18;");
+        card.setStyle("-fx-background-color: white; -fx-background-radius: 12; "
+                + "-fx-border-color: black; -fx-border-width: 2; -fx-border-radius: 12;");
         return card;
     }
 
@@ -111,7 +112,7 @@ public class GanjifaApp extends Application {
         VBox root = new VBox(24, title, rules, back);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
-        root.setStyle("-fx-background-color: #f6ecd7;");
+        root.setStyle("-fx-background-color: #faf6ec;");
 
         stage.setScene(new Scene(root, 1100, 760));
     }
@@ -180,7 +181,7 @@ public class GanjifaApp extends Application {
         root.setCenter(trickBox);
         root.setBottom(bottom);
         root.setPadding(new Insets(18, 28, 18, 28));
-        root.setStyle("-fx-background-color: #f6ecd7;");
+        root.setStyle("-fx-background-color: #faf6ec;");
 
         stage.setScene(new Scene(root, 1100, 760));
     }
@@ -189,8 +190,9 @@ public class GanjifaApp extends Application {
         HBox panel = new HBox(12, picture(images[player], 58), info);
         panel.setAlignment(Pos.CENTER_LEFT);
         panel.setPadding(new Insets(8, 16, 8, 8));
-        panel.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 35; "
-                + "-fx-border-color: #201a17; -fx-border-radius: 35;");
+        panel.setStyle("-fx-background-color: white; -fx-background-radius: 30; "
+                + "-fx-border-color: " + playerColor(names[player]) + "; "
+                + "-fx-border-width: 2; -fx-border-radius: 30;");
         return panel;
     }
 
@@ -226,7 +228,7 @@ public class GanjifaApp extends Application {
         for (Card card : game.hand(0)) {
             Button cardButton = new Button(card.label());
             cardButton.setPrefSize(94, 94);
-            cardButton.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 47; "
+            cardButton.setStyle("-fx-background-color: white; -fx-background-radius: 47; "
                     + "-fx-border-color: " + card.suit().color() + "; -fx-border-width: 2; "
                     + "-fx-border-radius: 47; -fx-text-fill: " + card.suit().color() + "; "
                     + "-fx-font-family: Georgia; -fx-font-size: 14px; -fx-font-weight: bold;");
@@ -241,8 +243,8 @@ public class GanjifaApp extends Application {
         Label label = new Label(playerName + "\n" + card.label());
         label.setAlignment(Pos.CENTER);
         label.setPrefSize(145, 145);
-        label.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 73; "
-                + "-fx-border-color: " + card.suit().color() + "; -fx-border-width: 3; "
+        label.setStyle("-fx-background-color: white; -fx-background-radius: 73; "
+                + "-fx-border-color: " + playerColor(playerName) + "; -fx-border-width: 3; "
                 + "-fx-border-radius: 73; -fx-text-fill: " + card.suit().color() + "; "
                 + "-fx-font-family: Georgia; -fx-font-size: 17px; -fx-font-weight: bold;");
         return label;
@@ -338,9 +340,20 @@ public class GanjifaApp extends Application {
         VBox root = new VBox(20, title, picture(images[winnerIndex], 230), winner, scores, buttons);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
-        root.setStyle("-fx-background-color: #f6ecd7;");
+        root.setStyle("-fx-background-color: #faf6ec;");
 
         stage.setScene(new Scene(root, 1100, 760));
+    }
+
+    // each character has one simple color
+    private String playerColor(String name) {
+        if (name.equals("Mehak")) {
+            return "#8b1e2d"; // deep red
+        }
+        if (name.equals("Jaggu")) {
+            return "#1d6f8e"; // ocean blue
+        }
+        return "black"; // Anonymous
     }
 
     private ImageView picture(String path, int size) {
@@ -369,7 +382,7 @@ public class GanjifaApp extends Application {
 
     private Button button(String text) {
         Button button = new Button(text);
-        button.setStyle("-fx-background-color: #fffaf0; -fx-background-radius: 20; "
+        button.setStyle("-fx-background-color: white; -fx-background-radius: 20; "
                 + "-fx-border-color: #201a17; -fx-border-radius: 20; "
                 + "-fx-font-family: Georgia; -fx-font-size: 16px; "
                 + "-fx-padding: 9 22 9 22; -fx-cursor: hand;");
