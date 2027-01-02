@@ -57,26 +57,12 @@ Rank.java       Mir, Wazir, and the number ranks
 Suit.java       the 8 suits, symbols, colors, reversed or not
 ```
 
-## Game workflow
+## Data structures i used
 
-this is basically how one game goes in my head:
-
-```mermaid
-flowchart TD
-    start([pick Mehak or Jaggu]) --> bots[whoever u didnt pick = bot<br/>Anonymous is always bot 2]
-    bots --> deal[shuffle 96 cards<br/>deal 32 to everybody]
-    deal --> lead[leader plays first card]
-    lead --> suit[that suit = led suit now]
-    suit --> check{does anyone have hukm?}
-    check -->|yes| forced[they HAVE to play it<br/>illegal cards get greyed out]
-    check -->|no| normal[play a legal card]
-    forced --> trick[all 3 cards are in the middle]
-    normal --> trick
-    trick --> winner[only led suit can win!!<br/>strongest one takes all 3]
-    winner --> again{winner leads next<br/>32 tricks done?}
-    again -->|not yet| lead
-    again -->|done| score[most cards wins<br/>play again or change character]
-```
+- **ArrayLists** for the deck, each player's hand, and the cards in the middle. Dealing is just slicing the shuffled deck into three lists of 32
+- **HashSet** for played cards, so the hukm check can find the strongest unplayed card in the led suit without scanning everything
+- **Sorting** each hand by suit and strength, reversed suits included, so your cards are easy to read
+- Simple loops for legal moves and the trick winner, a trick is only 3 cards so it does not need anything fancy
 
 I am adding tests bit by bit for dealing, reversed suits, Mir and Wazir, legal moves, and the hukm rule.
 
